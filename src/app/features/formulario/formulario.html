@@ -1,0 +1,74 @@
+<div class="min-h-screen flex items-center justify-center bg-slate-50 p-6">
+    <form [formGroup]="productoForm" (ngSubmit)="registrar()" 
+          class="bg-white p-8 rounded-2xl shadow-2xl w-full max-w-md border border-slate-100">
+        
+        <div class="text-center mb-10">
+            <h2 class="text-3xl font-black text-slate-800 tracking-tight">Registro de Inventario</h2>
+            <p class="text-sm text-slate-500 mt-2">Ingrese los productos</p>
+        </div>
+
+        <div class="mb-6">
+            <label for="codigo" class="block mb-2 text-sm font-bold text-slate-700">Código del Producto</label>
+            <input type="text" formControlName="codigo" id="codigo"
+                [class.border-red-500]="f.codigo.invalid && f.codigo.touched"
+                class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 focus:border-indigo-500 focus:bg-white focus:ring-4 focus:ring-indigo-100 transition duration-200 outline-none text-slate-700"
+               />
+            
+            <div *ngIf="f.codigo.invalid && f.codigo.touched" class="flex items-center gap-1 text-red-500 text-xs mt-2">
+                <span class="font-medium">El código es obligatorio (mín. 3 caracteres).</span>
+            </div>
+        </div>
+
+        <div class="mb-6">
+            <label for="nombre" class="block mb-2 text-sm font-bold text-slate-700">Nombre</label>
+            <input type="text" formControlName="nombre" id="nombre"
+                [class.border-red-500]="f.nombre.invalid && f.nombre.touched"
+                class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 focus:border-indigo-500 focus:bg-white focus:ring-4 focus:ring-indigo-100 transition duration-200 outline-none text-slate-700"
+                />
+            
+            <div *ngIf="f.nombre.invalid && f.nombre.touched" class="text-red-500 text-xs mt-2 font-medium">
+                El nombre debe tener entre 4 y 50 caracteres.
+            </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-6 mb-6">
+            <div>
+                <label for="precio" class="block mb-2 text-sm font-bold text-slate-700">Precio ($)</label>
+                <input type="number" formControlName="precio" id="precio"
+                    [class.border-red-500]="f.precio.invalid && f.precio.touched"
+                    class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 focus:border-indigo-500 focus:bg-white focus:ring-4 focus:ring-indigo-100 transition duration-200 outline-none text-slate-700"
+                   />
+                <p *ngIf="f.precio.invalid && f.precio.touched" class="text-red-500 text-[10px] mt-1 font-bold uppercase">
+                    agregue numeros validos
+                </p>
+            </div>
+            <div>
+                <label for="stock" class="block mb-2 text-sm font-bold text-slate-700">Stock</label>
+                <input type="number" formControlName="stock" id="stock"
+                    [class.border-red-500]="f.stock.invalid && f.stock.touched"
+                    class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 focus:border-indigo-500 focus:bg-white focus:ring-4 focus:ring-indigo-100 transition duration-200 outline-none text-slate-700"
+                   />
+                <p *ngIf="f.stock.invalid && f.stock.touched" class="text-red-500 text-[10px] mt-1 font-bold uppercase">
+                    Solo números positivos
+                </p>
+            </div>
+        </div>
+
+        <div class="mb-8">
+            <label for="categoria" class="block mb-2 text-sm font-bold text-slate-700">Categoría</label>
+            <input type="text" formControlName="categoria" id="categoria"
+                [class.border-red-500]="f.categoria.invalid && f.categoria.touched"
+                class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 focus:border-indigo-500 focus:bg-white focus:ring-4 focus:ring-indigo-100 transition duration-200 outline-none text-slate-700"
+             />
+            <div *ngIf="f.categoria.invalid && f.categoria.touched" class="text-red-500 text-xs mt-2 font-medium">
+                La categoría es requerida.
+            </div>
+        </div>
+
+        <button type="submit"
+            [disabled]="productoForm.invalid" 
+            class="w-full bg-indigo-600 hover:bg-indigo-700 disabled:bg-slate-300 disabled:cursor-not-allowed text-white font-extrabold py-4 px-4 rounded-2xl shadow-lg shadow-indigo-200 transition-all transform active:scale-95">
+            GUARDAR PRODUCTO
+        </button>
+    </form>
+</div>
